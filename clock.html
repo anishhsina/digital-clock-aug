@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock - Time Master</title>
+    <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <header class="header">
+            <h1>Digital Clock Master</h1>
+            <p>Advanced Time Management System</p>
+        </header>
+
+        <div class="clock-container">
+            <div class="digital-clock" id="digitalClock">
+                <span class="time-segment" id="hours">00</span>
+                <span class="colon">:</span>
+                <span class="time-segment" id="minutes">00</span>
+                <span class="colon">:</span>
+                <span class="time-segment" id="seconds">00</span>
+                <span class="am-pm" id="ampm">AM</span>
+            </div>
+        </div>
+
+        <div class="date-container">
+            <div class="full-date" id="fullDate">Loading...</div>
+            <div class="day-name" id="dayName">Loading...</div>
+        </div>
+
+        <div class="timezone-container">
+            <label for="timezoneSelect" style="color: rgba(255,255,255,0.8); font-weight: 500;">Timezone:</label>
+            <select class="timezone-select" id="timezoneSelect">
+                <option value="local">Local Time</option>
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">New York</option>
+                <option value="America/Los_Angeles">Los Angeles</option>
+                <option value="Europe/London">London</option>
+                <option value="Europe/Paris">Paris</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Asia/Shanghai">Shanghai</option>
+                <option value="Australia/Sydney">Sydney</option>
+                <option value="Asia/Kolkata">India</option>
+            </select>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn active" id="clockBtn">Clock</button>
+            <button class="control-btn" id="stopwatchBtn">Stopwatch</button>
+            <button class="control-btn" id="timerBtn">Timer</button>
+            <button class="control-btn" id="alarmBtn">Alarm</button>
+            <button class="control-btn" id="formatBtn">12/24 HR</button>
+            <button class="control-btn" id="fullscreenBtn">Fullscreen</button>
+        </div>
+
+        <div class="additional-info" id="additionalInfo">
+            <div class="info-card">
+                <h3>Week</h3>
+                <div class="value" id="weekNumber">0</div>
+            </div>
+            <div class="info-card">
+                <h3>Day of Year</h3>
+                <div class="value" id="dayOfYear">0</div>
+            </div>
+            <div class="info-card">
+                <h3>Unix Timestamp</h3>
+                <div class="value" id="unixTime">0</div>
+            </div>
+        </div>
+
+        <div class="stopwatch" id="stopwatch">
+            <div class="stopwatch-display" id="stopwatchDisplay">00:00:00</div>
+            <div class="controls">
+                <button class="control-btn" id="startStopwatch">Start</button>
+                <button class="control-btn" id="pauseStopwatch">Pause</button>
+                <button class="control-btn" id="resetStopwatch">Reset</button>
+                <button class="control-btn" id="lapStopwatch">Lap</button>
+            </div>
+            <div id="lapTimes" style="margin-top: 15px; max-height: 100px; overflow-y: auto;"></div>
+        </div>
+
+        <div class="timer" id="timer">
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div class="timer-input">
+                <div>
+                    <input type="number" id="timerHours" min="0" max="23" value="0">
+                    <label>Hours</label>
+                </div>
+                <div>
+                    <input type="number" id="timerMinutes" min="0" max="59" value="5">
+                    <label>Minutes</label>
+                </div>
+                <div>
+                    <input type="number" id="timerSeconds" min="0" max="59" value="0">
+                    <label>Seconds</label>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="startTimer">Start</button>
+                <button class="control-btn" id="pauseTimer">Pause</button>
+                <button class="control-btn" id="resetTimer">Reset</button>
+            </div>
+        </div>
+
+        <div class="alarm-container" id="alarmContainer">
+            <div class="alarm-input">
+                <label for="alarmTime" style="color: rgba(255,255,255,0.8);">Set Alarm:</label>
+                <input type="time" id="alarmTime">
+                <button class="control-btn" id="addAlarm">Add Alarm</button>
+            </div>
+            <div class="alarm-list" id="alarmList"></div>
+        </div>
+
+        <footer class="footer">
+            <p>Advanced Digital Clock with DOM Manipulation | Real-time Updates</p>
+        </footer>
+    </div>
+
+    <script src="clock.js"></script>
+</body>
+</html>
